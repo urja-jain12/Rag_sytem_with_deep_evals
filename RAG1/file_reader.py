@@ -3,6 +3,7 @@ import re
 from typing import List
 from pathlib import Path
 
+
 def extract_paragraphs(pdf_path: str | Path) -> List[str]:
     """this function takes a pdf path and return an array of its paragraphs"""
     doc = open(pdf_path)
@@ -13,7 +14,7 @@ def extract_paragraphs(pdf_path: str | Path) -> List[str]:
         blocks = page.get_text("blocks")
 
         # sort blocks from top to bottom
-        blocks = sorted(blocks, key=lambda b:(b[1], b[0]))
+        blocks = sorted(blocks, key=lambda b: (b[1], b[0]))
 
         for block in blocks:
             text = block[4]
@@ -26,4 +27,6 @@ def extract_paragraphs(pdf_path: str | Path) -> List[str]:
 
     return paragraphs
 
-#print(len(extract_paragraphs("../pdfs/Penguins_ACL.pdf")))
+
+# print(len(extract_paragraphs("../pdfs/Penguins_ACL.pdf")))
+print(len(extract_paragraphs("pdfs/Penguins_ACL.pdf")))
